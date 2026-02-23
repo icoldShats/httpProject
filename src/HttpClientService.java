@@ -2,7 +2,7 @@ import java.net.URI;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
-
+// ветка
 public class HttpClientService {
     private final HttpClient client = HttpClient.newHttpClient();
 
@@ -20,7 +20,7 @@ public class HttpClientService {
             long responseTime = System.currentTimeMillis() - startTime;
             boolean success = response.statusCode() == 200;
 
-            System.out.println("Completed request: " + url + " success=" + success + " time=" + responseTime + "ms");
+            System.out.println("Completed request: " + url + " successss=" + success + " time=" + responseTime + "ms");
             return new Result(success, responseTime);
 
         } catch (Exception e) {
