@@ -1,7 +1,7 @@
 import java.util.List;
 
 public class Main {
-    public static void main(String[] args) throws InterruptedException {
+    public static void main(String[] args) {
         HttpClientService httpClientService = new HttpClientService();
         AggregatorService aggregator = new AggregatorService(httpClientService, 5);
 
@@ -11,9 +11,14 @@ public class Main {
                 "https://nonexistent.url"
         );
 
-        AggregatedResult result = aggregator.aggregate(urls);
-        System.out.println(result);
-
-        aggregator.shutdown();
+        try {
+            AggregatedResult result = aggregator.aggregate(urls);
+            System.out.println(result);
+        } catch (InterruptedException e) {
+            System.err.println("Aggregation interrupted: " + e.getMessage());
+            Thread.currentThread().interrupt();
+        } finally {
+            aggregator.shutdown();
+        }
     }
 }
