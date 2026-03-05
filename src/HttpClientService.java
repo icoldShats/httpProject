@@ -4,7 +4,11 @@ import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 // ветка
 public class HttpClientService {
-    private final HttpClient client = HttpClient.newHttpClient();
+    private final HttpClient client;
+
+    public HttpClientService(){
+        this.client=client;
+    }
 
     public Result sendRequest(String url) {
         System.out.println("Start request: " + url);
